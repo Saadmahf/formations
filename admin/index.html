@@ -125,7 +125,7 @@ function draw(){const sv=$('#ch'),W=sv.clientWidth,H=sv.clientHeight;if(!W)retur
  show.forEach(k=>{g+=`<polyline fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" points="${S[k].map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`});
  I.forEach((v,i)=>{if(v)g+=`<circle cx="${x(i)}" cy="${y(0)-6}" r="${Math.min(9,3+v*2)}" fill="var(--acc)"><title>${v} inscription(s)</title></circle>`});sv.innerHTML=g}
 const ro=new ResizeObserver(()=>{if(D)draw()});ro.observe($('#ch'));
-const wa=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('0'))d='212'+d.slice(1);return d.length>=11?'https://wa.me/'+d:''};
+const wa=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='212'+d.slice(1);else if(d.length===9)d='212'+d;return d.length>=11?'https://wa.me/'+d:''};
 function renderTables(){const q=$('#q').value.toLowerCase();cur=D.Inscriptions.filter(r=>bySite(r)&&(per?inPer(r):true)).filter(r=>!q||Object.values(r).join(' ').toLowerCase().includes(q)).sort((a,b)=>new Date(b.date)-new Date(a.date));
  $('#ni').textContent='('+cur.length+')';$('#ti').innerHTML=cur.length?cur.map((r,i)=>`<tr class="r" data-i="${i}" tabindex="0"><td class="nw">${esc(fmt(r.date))}</td><td><span class="pill ${esc(r.site)}">${esc(String(r.site).toUpperCase())}</span></td><td><b>${esc(r.nom)}</b></td><td class="nw">${esc(r.telephone)}</td><td>${esc(r.type)}</td><td>${esc(r.programme)}</td><td>${esc(r.format)}</td><td>${esc(r.statut)}</td></tr>`).join(''):'<tr><td colspan="8" class="mute">Aucune inscription sur cette période.</td></tr>';
  const C=D.Competitions.filter(r=>bySite(r)&&(per?inPer(r):true)).sort((a,b)=>new Date(b.date)-new Date(a.date));$('#nc').textContent='('+C.length+')';
