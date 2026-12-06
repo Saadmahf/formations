@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tableau de bord · STE & PFE</title>
+<script src="../config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un tableau de bord de travail, sobre et précis.
+   IDEA: la fiche de suivi d'un atelier : chiffres en tête, liste des demandes à traiter.
+   PICTURE: la courbe des visites par jour et l'entonnoir visite → formulaire → inscription.
+   COLOUR and TYPE: bleu STE et cyan PFE comme couleurs de série, Space Grotesk + Inter.
+   LAYOUT: barre de filtres, chiffres clés, graphiques, puis tables des demandes. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0b1220);--card:light-dark(#fff,#111a2e);--ink:light-dark(#0f172a,#e6edf7);--mute:light-dark(#5b6b82,#93a4bd);--line:light-dark(#e2e8f0,#22304a);--ste:light-dark(#1d4ed8,#7aa2ff);--pfe:light-dark(#0e7490,#22d3ee);--acc:#f59e0b;--good:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1}h1{font-size:26px}h2{font-size:18px;margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+button,select,input{font:inherit;font-size:15px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+button{cursor:pointer;font-weight:600}.pri{background:var(--ste);border-color:var(--ste);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.mute{color:var(--mute)}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<style>
+.login{max-width:440px;margin:12vh auto 0}.login input{width:100%;margin:10px 0}
+</style>
+<div class="wrap">
+<section id="login" class="card login"><h1>Tableau de bord</h1><p class="mute">STE Bac Soutien · PFE Lab. Entre la clé admin affichée par <b>setup()</b> dans Apps Script.</p>
+<form id="lf"><input id="key" type="password" placeholder="Clé admin" autocomplete="current-password"><button class="pri" style="width:100%">Ouvrir</button></form>
+<p id="lerr" class="mute" role="alert"></p><p><button id="demo" type="button" style="width:100%">Voir avec des données d'exemple</button></p></section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.top h1{margin-right:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:40px}.seg button.on{background:var(--ink);color:var(--bg)}
+.demo{background:var(--acc);color:#111;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.k b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;margin-top:4px}.k small{font-size:13px}.up{color:var(--good)}.down{color:var(--bad)}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-bottom:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+.fig{position:relative;height:260px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.lg{display:flex;gap:16px;font-size:13px;margin-bottom:6px}.lg i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:6px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.bars span{display:block;height:8px;border-radius:5px;background:var(--line);margin-top:3px;overflow:hidden}.bars span i{display:block;height:100%;background:var(--ste)}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.fun div{margin:10px 0}.fun span{display:block;height:30px;border-radius:8px;background:var(--pfe);color:#fff;font-weight:700;padding:5px 10px;white-space:nowrap;min-width:fit-content}
+</style>
+<section id="app" class="hide">
+<div class="top"><h1>Tableau de bord</h1><span id="demotag" class="demo hide">Données d'exemple</span>
+<div class="seg" id="fsite"><button data-v="all" class="on">Tous</button><button data-v="ste">STE</button><button data-v="pfe">PFE</button></div>
+<select id="fper" aria-label="Période"><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option><option value="0">Tout</option></select>
+<button id="reload">Actualiser</button><button id="xls" class="pri">Télécharger Excel</button><button id="out">Quitter</button></div>
+<p class="mute" id="upd" style="margin:-6px 0 12px"></p>
+<div class="kpis" id="kpis"></div>
+<div class="g2"><div class="card"><h2>Visites par jour</h2><div class="lg"><span><i style="background:var(--ste)"></i>STE</span><span><i style="background:var(--pfe)"></i>PFE</span><span><i style="background:var(--acc);height:8px;width:8px;border-radius:50%"></i>Inscriptions</span></div><div class="fig"><svg id="ch"></svg></div></div>
+<div class="card"><h2>Du visiteur à l'inscription</h2><div class="fun" id="fun"></div><p class="mute" style="font-size:13px">Visiteurs uniques sur la période, puis ceux qui ont commencé le formulaire, puis les demandes envoyées.</p></div></div>
+<div class="g3"><div class="card"><h2>D'où viennent les visiteurs</h2><div class="bars" id="src"></div></div>
+<div class="card"><h2>Programmes demandés</h2><div class="bars" id="prg"></div></div>
+<div class="card"><h2>Sujets demandés</h2><div class="bars" id="top"></div></div></div>
+</section>
+
+<style>
+.tb{overflow-x:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:600;white-space:nowrap}tr.r{cursor:pointer}tr.r:hover{background:var(--bg)}td.nw{white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}.pill.ste{background:var(--ste)}.pill.pfe{background:var(--pfe)}
+.th{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.det{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--card);border-left:1px solid var(--line);padding:22px;overflow:auto;z-index:9;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.det dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;font-size:14px}.det dt{color:var(--mute)}.det dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}}
+</style>
+<section id="tabs" class="hide">
+<div class="card" style="margin-bottom:12px"><div class="th"><h2 style="margin:0">Inscriptions <span class="mute" id="ni"></span></h2><input id="q" type="search" placeholder="Rechercher un nom, un téléphone, un sujet…" style="width:min(340px,100%)"></div>
+<div class="tb"><table class="stack"><thead><tr><th>Date</th><th>Site</th><th>Nom</th><th>Téléphone</th><th>Type</th><th>Programme</th><th>Format</th><th>Statut</th></tr></thead><tbody id="ti"></tbody></table></div></div>
+<div class="card"><h2>Pré-inscriptions aux compétitions <span class="mute" id="nc"></span></h2>
+<div class="tb"><table class="stack"><thead><tr><th>Date</th><th>Site</th><th>Nom</th><th>Téléphone</th><th>Compétition</th><th>Participation</th><th>Niveau</th></tr></thead><tbody id="tc"></tbody></table></div></div>
+</section>
+<aside id="det" class="det hide" role="dialog" aria-label="Détail"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0" id="dt"></h2><button id="dx">Fermer</button></div><div id="dc"></div></aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EP=window.FORMATIONS_ENDPOINT||'';
+const LAB={date:'Date',site:'Site',statut:'Statut',type:'Type',programme:'Programme',suggestion:'Suggestion',nom:'Nom',telephone:'Téléphone',email:'Email',ville:'Ville',niveau:'Niveau',etablissement:'Établissement',filiere:'Filière',groupe:'Groupe',nb_personnes:'Nb personnes',membres:'Membres',mineur:'Mineur',parent:'Parent',tel_parent:'Tél. parent',accord_parent:'Accord parent',sujets:'Sujets',objectif:'Objectif',niveau_actuel:'Niveau actuel (1-5)',sujet_pfe:'Sujet du PFE',besoin:'Besoin',format:'Format',debut:'Début',disponibilites:'Disponibilités',source:'Source',visiteur:'Visiteur',competition:'Compétition',participation:'Participation',idee:'Idée',event:'Événement',page:'Page',campaign:'Campagne',ref:'Provenance',device:'Appareil',vid:'Visiteur'};
+let D=null,demo=false,site='all',per=30,cur=[];
+const day=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const fmt=d=>new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+function inPer(r,off=0){if(!per)return off===0;const t=new Date(r.date).getTime(),n=Date.now(),a=n-(off+1)*per*864e5,b=n-off*per*864e5;return t>a&&t<=b}
+const bySite=r=>site==='all'||r.site===site;
+async function load(key){
+ if(demo){D=sample();return true}
+ if(!EP){$('#lerr').textContent="L'adresse du serveur n'est pas encore configurée (config.js).";return false}
+ try{const r=await fetch(EP+'?key='+encodeURIComponent(key));const j=await r.json();if(!j.ok){$('#lerr').textContent='Clé incorrecte.';return false}D=j;return true}
+ catch(_){$('#lerr').textContent='Connexion au serveur impossible. Réessaie.';return false}}
+function open(){$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#tabs').classList.remove('hide');$('#demotag').classList.toggle('hide',!demo);render()}
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();demo=false;const k=$('#key').value.trim();if(await load(k)){try{localStorage.setItem('adm',k)}catch(_){}open()}});
+$('#demo').addEventListener('click',async()=>{demo=true;await load();open()});
+$('#out').addEventListener('click',()=>{try{localStorage.removeItem('adm')}catch(_){}location.reload()});
+$('#reload').addEventListener('click',async()=>{let k='';try{k=localStorage.getItem('adm')||''}catch(_){}if(await load(k))render()});
+$$('#fsite button').forEach(b=>b.addEventListener('click',()=>{site=b.dataset.v;$$('#fsite button').forEach(x=>x.classList.toggle('on',x===b));render()}));
+$('#fper').addEventListener('change',e=>{per=+e.target.value;render()});
+$('#q').addEventListener('input',renderTables);
+function count(arr,f){const m={};arr.forEach(r=>String(f(r)||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(k=>m[k]=(m[k]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function bars(el,list,col){const mx=Math.max(1,...list.map(x=>x[1]));el.innerHTML=list.length?list.slice(0,7).map(([k,v])=>`<div><div>${esc(k)}<span><i style="width:${v/mx*100}%;background:${col||'var(--ste)'}"></i></span></div><b>${v}</b></div>`).join(''):'<p class="mute">Pas encore de données.</p>'}
+function stats(off){const V=D.Visites.filter(r=>bySite(r)&&inPer(r,off)),I=D.Inscriptions.filter(r=>bySite(r)&&inPer(r,off)),C=D.Competitions.filter(r=>bySite(r)&&inPer(r,off));
+ const vis=V.filter(r=>r.event==='visite'),u=new Set(vis.map(r=>r.vid)).size,st=new Set(V.filter(r=>r.event==='formulaire_commence').map(r=>r.vid)).size;
+ return{V,I,C,visits:vis.length,uniq:u,started:st,ins:I.length,comp:C.length,conv:u?I.length/u*100:0}}
+function delta(a,b,pct){if(!per)return'';if(!b)return a?'<small class="up">nouveau</small>':'<small class="mute">—</small>';const d=pct?a-b:(a-b)/b*100;const s=d>=0?'+':'';return `<small class="${d>=0?'up':'down'}">${s}${d.toFixed(pct?1:0)}${pct?' pt':' %'} vs période précédente</small>`}
+function render(){const s=stats(0),p=stats(1);
+ $('#upd').textContent=(demo?'Exemple fictif pour voir la mise en page. ':'')+'Mis à jour : '+new Date(D.now||Date.now()).toLocaleString('fr-FR');
+ const K=[['Visites',s.visits,p.visits],['Visiteurs uniques',s.uniq,p.uniq],['Formulaires commencés',s.started,p.started],['Inscriptions',s.ins,p.ins],['Taux de conversion',s.conv.toFixed(1)+' %',null,s.conv,p.conv],['Compétitions',s.comp,p.comp]];
+ $('#kpis').innerHTML=K.map(k=>`<div class="card k"><span class="mute">${k[0]}</span><b>${k[1]}</b>${k[2]===null?delta(k[3],k[4],true):delta(k[1],k[2])}</div>`).join('');
+ const mx=Math.max(1,s.uniq);$('#fun').innerHTML=[['Visiteurs',s.uniq],['Formulaire commencé',s.started],['Inscription envoyée',s.ins]].map(([l,v])=>`<div><div class="mute" style="font-size:13px">${l}</div><span style="width:${Math.max(8,v/mx*100)}%">${v}</span></div>`).join('');
+ bars($('#src'),count(s.V.filter(r=>r.event==='visite'),r=>r.source),'var(--pfe)');bars($('#prg'),count(s.I,r=>r.programme));bars($('#top'),count(s.I,r=>r.sujets),'var(--acc)');
+ draw();renderTables()}
+function draw(){const sv=$('#ch'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const n=per||Math.max(7,Math.ceil((Date.now()-Math.min(...D.Visites.map(r=>+new Date(r.date)),Date.now()))/864e5));
+ const days=[...Array(n)].map((_,i)=>day(Date.now()-(n-1-i)*864e5));const ser=k=>days.map(d=>D.Visites.filter(r=>r.site===k&&r.event==='visite'&&day(r.date)===d).length);
+ const S={ste:ser('ste'),pfe:ser('pfe')},I=days.map(d=>D.Inscriptions.filter(r=>bySite(r)&&day(r.date)===d).length);
+ const show=site==='all'?['ste','pfe']:[site];const mx=Math.max(4,...show.flatMap(k=>S[k]));const L=34,R=10,T=10,B=26,x=i=>L+(n<2?0:i*(W-L-R)/(n-1)),y=v=>T+(H-T-B)*(1-v/mx);
+ let g='';for(let t=0;t<=4;t++){const v=Math.round(mx*t/4),yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`}
+ const step=Math.ceil(n/(W<520?4:8));days.forEach((d,i)=>{if(i%step===0||i===n-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)">${d.slice(8)}/${d.slice(5,7)}</text>`});
+ show.forEach(k=>{g+=`<polyline fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" points="${S[k].map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`});
+ I.forEach((v,i)=>{if(v)g+=`<circle cx="${x(i)}" cy="${y(0)-6}" r="${Math.min(9,3+v*2)}" fill="var(--acc)"><title>${v} inscription(s)</title></circle>`});sv.innerHTML=g}
+const ro=new ResizeObserver(()=>{if(D)draw()});ro.observe($('#ch'));
+const wa=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('0'))d='212'+d.slice(1);return d.length>=11?'https://wa.me/'+d:''};
+function renderTables(){const q=$('#q').value.toLowerCase();cur=D.Inscriptions.filter(r=>bySite(r)&&(per?inPer(r):true)).filter(r=>!q||Object.values(r).join(' ').toLowerCase().includes(q)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ $('#ni').textContent='('+cur.length+')';$('#ti').innerHTML=cur.length?cur.map((r,i)=>`<tr class="r" data-i="${i}" tabindex="0"><td class="nw">${esc(fmt(r.date))}</td><td><span class="pill ${esc(r.site)}">${esc(String(r.site).toUpperCase())}</span></td><td><b>${esc(r.nom)}</b></td><td class="nw">${esc(r.telephone)}</td><td>${esc(r.type)}</td><td>${esc(r.programme)}</td><td>${esc(r.format)}</td><td>${esc(r.statut)}</td></tr>`).join(''):'<tr><td colspan="8" class="mute">Aucune inscription sur cette période.</td></tr>';
+ const C=D.Competitions.filter(r=>bySite(r)&&(per?inPer(r):true)).sort((a,b)=>new Date(b.date)-new Date(a.date));$('#nc').textContent='('+C.length+')';
+ $('#tc').innerHTML=C.length?C.map(r=>`<tr><td class="nw">${esc(fmt(r.date))}</td><td><span class="pill ${esc(r.site)}">${esc(String(r.site).toUpperCase())}</span></td><td><b>${esc(r.nom)}</b></td><td class="nw">${esc(r.telephone)}</td><td>${esc(r.competition)}</td><td>${esc(r.participation)}</td><td>${esc(r.niveau)}</td></tr>`).join(''):'<tr><td colspan="7" class="mute">Aucune pré-inscription sur cette période.</td></tr>'}
+function detail(r){$('#dt').textContent=r.nom||'Inscription';const w=wa(r.telephone);
+ $('#dc').innerHTML=(w?`<p><a class="pri" style="display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:10px;text-decoration:none;color:#fff;background:var(--good)" href="${esc(w)}" target="_blank" rel="noopener">Répondre sur WhatsApp</a></p>`:'')+`<dl>${Object.keys(LAB).filter(k=>k in r&&r[k]!==''&&k!=='visiteur').map(k=>`<dt>${esc(LAB[k])}</dt><dd>${esc(k==='date'?fmt(r[k]):r[k])}</dd>`).join('')}</dl><p class="mute" style="font-size:13px">Pour changer le statut, modifie la colonne « statut » dans la feuille Google Sheets.</p>`;$('#det').classList.remove('hide');$('#dx').focus()}
+$('#ti').addEventListener('click',e=>{const tr=e.target.closest('tr.r');if(tr)detail(cur[+tr.dataset.i])});
+$('#ti').addEventListener('keydown',e=>{const tr=e.target.closest('tr.r');if(tr&&e.key==='Enter')detail(cur[+tr.dataset.i])});
+$('#dx').addEventListener('click',()=>$('#det').classList.add('hide'));document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#det').classList.add('hide')});
+$('#xls').addEventListener('click',()=>{if(!window.XLSX){$("#upd").textContent="Export Excel indisponible : la bibliothèque ne s’est pas chargée. Actualise la page.";return}const s=stats(0);const wb=XLSX.utils.book_new();
+ const sheet=(rows,keys)=>XLSX.utils.json_to_sheet(rows.map(r=>Object.fromEntries(keys.map(k=>[LAB[k]||k,k==='date'?new Date(r[k]):r[k]]))),{cellDates:true});
+ const IK=['date','site','statut','nom','telephone','email','ville','type','programme','suggestion','niveau','etablissement','filiere','groupe','nb_personnes','membres','mineur','parent','tel_parent','accord_parent','sujets','objectif','niveau_actuel','sujet_pfe','besoin','format','debut','disponibilites','source'];
+ const res=[['Indicateur','Valeur'],['Site',site==='all'?'STE + PFE':site.toUpperCase()],['Période',per?per+' derniers jours':'Tout'],['Visites',s.visits],['Visiteurs uniques',s.uniq],['Formulaires commencés',s.started],['Inscriptions',s.ins],['Taux de conversion (%)',+s.conv.toFixed(1)],['Pré-inscriptions compétitions',s.comp]];
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(res),'Résumé');
+ XLSX.utils.book_append_sheet(wb,sheet(s.I,IK),'Inscriptions');
+ XLSX.utils.book_append_sheet(wb,sheet(s.C,['date','site','statut','competition','participation','nom','telephone','niveau','membres','idee','mineur','source']),'Compétitions');
+ XLSX.utils.book_append_sheet(wb,sheet(s.V,['date','site','event','page','source','campaign','device','vid']),'Visites');
+ XLSX.writeFile(wb,`Inscriptions-${site==='all'?'STE-PFE':site.toUpperCase()}-${day(Date.now())}.xlsx`)});
+function sample(){const N=Date.now(),rnd=(a)=>a[Math.floor(Math.random()*a.length)],V=[],I=[],C=[];const src=['facebook','m.facebook.com','direct','l.instagram.com','google'];
+ for(let d=40;d>=0;d--)['ste','pfe'].forEach(k=>{const n=Math.round((k==='ste'?9:6)+Math.random()*8+(40-d)/4);for(let j=0;j<n;j++){const v='v'+k+d+j%5;V.push({date:new Date(N-d*864e5-j*3e5).toISOString(),site:k,event:'visite',page:'/',source:rnd(src),campaign:'',ref:'',device:Math.random()<.75?'mobile':'ordinateur',vid:v});if(j%4===0)V.push({date:new Date(N-d*864e5-j*3e5+6e4).toISOString(),site:k,event:'formulaire_commence',page:'/',source:'',campaign:'',ref:'',device:'mobile',vid:v})}
+  if(Math.random()<.45)I.push(k==='ste'?{date:new Date(N-d*864e5-4e6).toISOString(),site:k,statut:rnd(['Nouveau','Contacté','Inscrit']),type:rnd(['Seul','En groupe']),programme:rnd(['Soutien individuel','Groupe de révision','Révision ciblée','À conseiller']),suggestion:'Révision ciblée',nom:'Élève exemple '+d,telephone:'06000000'+String(d).padStart(2,'0'),email:'',ville:'Casablanca',niveau:rnd(['1ère Bac STE','2ème Bac STE']),sujets:rnd(['GRAFCET','Logique combinatoire, GRAFCET','Moteur à courant continu','Alimentation et redressement']),objectif:"Préparer l'examen national",format:rnd(['En ligne','Présentiel à Casablanca']),besoin:'Exemple de besoin',mineur:'Oui',parent:'Parent exemple',tel_parent:'0600000000',accord_parent:'Oui'}:
+   {date:new Date(N-d*864e5-5e6).toISOString(),site:k,statut:rnd(['Nouveau','Contacté']),type:rnd(['Seul','En binôme ou en équipe']),programme:rnd(["Coaching à l'heure",'Accompagnement complet','Pack soutenance']),suggestion:'Accompagnement complet',nom:'Étudiant exemple '+d,telephone:'07000000'+String(d).padStart(2,'0'),ville:'Rabat',niveau:'Cycle ingénieur',sujets:rnd(['STM32 / Arduino / ESP32','Bus CAN / LIN, C embarqué','BMS et batteries','MATLAB / Simulink']),sujet_pfe:'Sujet exemple',format:'En ligne',besoin:'Exemple de besoin',mineur:'Non'});
+  if(Math.random()<.08)C.push({date:new Date(N-d*864e5).toISOString(),site:k,statut:'Nouveau',competition:k==='ste'?'Défi GRAFCET':'Défi PFE Lab',participation:rnd(['Individuel','Équipe']),nom:'Participant exemple '+d,telephone:'0600000000',niveau:k==='ste'?'2ème Bac STE':'Master'})});
+ return{ok:true,now:new Date().toISOString(),Visites:V,Inscriptions:I,Competitions:C}}
+let k='';try{k=localStorage.getItem('adm')||''}catch(_){}if(k&&EP){load(k).then(ok=>{if(ok)open()})}
+}
+</script></body></html>
