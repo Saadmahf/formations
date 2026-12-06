@@ -215,8 +215,8 @@ track('visite');
 async function post(d){if(!C.endpoint)return false;try{const r=await fetch(C.endpoint,{method:'POST',body:JSON.stringify(Object.assign({site:C.key,vid,source},d))});const j=await r.json();return !!j.ok}catch(_){return false}}
 function fields(){const t=f.querySelector('[name=type]:checked');const g=t.value!=='individuel';const mn=C.minors&&checked(f,'minor');
  return {kind:'inscription',type:t.closest('label').querySelector('b').textContent,programme:val('program')?C.programs[val('program')]:'À conseiller',suggestion:suggest(),
- nom:val('name'),telephone:val('phone'),email:val('email'),ville:val('city'),niveau:val('level'),etablissement:val('school'),filiere:val('field'),
- groupe:g?val('gname'):'',nb_personnes:g?val('gsize'):'',membres:g?val('members'):'',mineur:mn?'Oui':'Non',parent:mn?val('pname'):'',tel_parent:mn?val('pphone'):'',accord_parent:mn&&checked(f,'pconsent')?'Oui':'',
+ nom:val('name'),telephone:"'"+val('phone'),email:val('email'),ville:val('city'),niveau:val('level'),etablissement:val('school'),filiere:val('field'),
+ groupe:g?val('gname'):'',nb_personnes:g?val('gsize'):'',membres:g?val('members'):'',mineur:mn?'Oui':'Non',parent:mn?val('pname'):'',tel_parent:mn?"'"+val('pphone'):'',accord_parent:mn&&checked(f,'pconsent')?'Oui':'',
  sujets:multi(f,'topics').join(', '),objectif:multi(f,'goals').join(', '),niveau_actuel:(f.querySelector('[name=self]:checked')||{}).value||'',sujet_pfe:val('subject'),besoin:val('need'),
  format:val('mode'),debut:val('start'),disponibilites:multi(f,'avail').join(', '),website:val('website')}}
 function okBlock(target,text,title){target.innerHTML=`<h3>Demande bien reçue ✓</h3><p>Merci ! Tu vas recevoir une réponse par téléphone ou WhatsApp avec une proposition de programme.</p>
@@ -276,7 +276,7 @@ cf.addEventListener('submit',async e=>{e.preventDefault();const g=n=>(cf.element
  const t=cf.querySelector('[name=ctype]:checked').value;const L=[`Pré-inscription compétition ${C.brand}`,`Compétition : ${g('ccomp')}`,`Participation : ${t}`,`Nom : ${g('cname')}`,`Téléphone : ${g('cphone')}`,`Niveau : ${g('clevel')}`];
  if(t==='Équipe'&&g('cmembers'))L.push('Membres : '+g('cmembers').replace(/\n+/g,', '));if(g('cidea'))L.push('Idée / motivation : '+g('cidea'));
  const mn=!!(cf.elements.cminor&&cf.elements.cminor.checked);if(mn)L.push('Élève mineur : oui, accord du parent donné');
- const sb=cf.querySelector('[type=submit]');sb.disabled=true;const ok=await post({kind:'competition',competition:g('ccomp'),participation:t,nom:g('cname'),telephone:g('cphone'),niveau:g('clevel'),membres:t==='Équipe'?g('cmembers'):'',idee:g('cidea'),mineur:mn?'Oui (accord parent)':'Non'});sb.disabled=false;
+ const sb=cf.querySelector('[type=submit]');sb.disabled=true;const ok=await post({kind:'competition',competition:g('ccomp'),participation:t,nom:g('cname'),telephone:"'"+g('cphone'),niveau:g('clevel'),membres:t==='Équipe'?g('cmembers'):'',idee:g('cidea'),mineur:mn?'Oui (accord parent)':'Non'});sb.disabled=false;
  if(ok){cf.classList.add('hide');okBlock($('#cout'),L.join('\n'))}else sendBlock(L.join('\n'),$('#cout'),'Compétition '+C.brand)});
 const lb=$('#lb');$$('.fi').forEach(b=>b.addEventListener('click',()=>{$('#lbi').src=b.dataset.src;$('#lbi').alt='Fiche '+b.dataset.t;lb.classList.add('on');$('#lbx').focus()}));
 const close=()=>lb.classList.remove('on');$('#lbx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
