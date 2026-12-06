@@ -36,6 +36,7 @@ function clean(v, max) {
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents || '{}');
+    if (d.kind === 'admin_delete') return adminDelete(d);
     if (d.website) return out({ ok: true }); // champ piège anti-robot
     const site = d.site === 'ste' || d.site === 'pfe' ? d.site : '';
     if (!site) return out({ ok: false });
@@ -66,9 +67,28 @@ function doGet(e) {
   Object.keys(TABS).forEach(name => {
     const v = ss.getSheetByName(name).getDataRange().getValues();
     const head = v.shift();
-    res[name] = v.map(r => { const o = {}; head.forEach((h, i) => o[h] = r[i] instanceof Date ? r[i].toISOString() : r[i]); return o; });
+    res[name] = v.map((r, k) => { const o = { _row: k + 2 }; head.forEach((h, i) => o[h] = r[i] instanceof Date ? r[i].toISOString() : r[i]); return o; });
   });
   return out(res);
+}
+
+// Suppression d'une ligne depuis le tableau de bord (clé admin obligatoire).
+function adminDelete(d) {
+  const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+  if (!key || d.key !== key) return out({ ok: false, error: 'cle' });
+  if (d.tab !== 'Inscriptions' && d.tab !== 'Competitions') return out({ ok: false });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName(d.tab), row = Number(d.row);
+    if (!(row >= 2 && row <= sh.getLastRow())) return out({ ok: false, error: 'ligne' });
+    const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    const vals = sh.getRange(row, 1, 1, head.length).getValues()[0];
+    const date = vals[head.indexOf('date')], nom = String(vals[head.indexOf('nom')]);
+    const same = nom === String(d.nom) && date instanceof Date && date.toISOString() === d.date;
+    if (!same) return out({ ok: false, error: 'change' }); // la feuille a bougé : recharger avant de supprimer
+    sh.deleteRow(row);
+    return out({ ok: true });
+  } finally { lock.releaseLock(); }
 }
 
 function out(o) {
