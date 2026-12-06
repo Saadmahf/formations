@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STE Bac Soutien</title><script src="../config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un prof ingénieur, clair et direct, qui parle à l'élève en « tu ».
+   IDEA: le cahier de fiches de révision posé sur le bureau.
+   PICTURE: les vraies fiches manuscrites de la page, en éventail.
+   COLOUR and TYPE: couleurs de la marque en aplats ; Poppins + Kalam pour la touche manuscrite.
+   LAYOUT: une colonne de sections pleine largeur, formulaire en colonne calme, mobile d'abord. */
+:root{color-scheme:light dark;--bg:light-dark(#FFFBEF,#0A1430);--ink:light-dark(#0F2D6B,#E8EEFF);--main:light-dark(#1D4ED8,#7AA2FF);--acc:light-dark(#FACC15,#FACC15);--soft:light-dark(#E8EEFF,#13224A);--card:light-dark(#FFFFFF,#101C3D);--line:light-dark(#D6DEEE,#263B6E);--mute:light-dark(#4B5B7A,#A9B8D8);--onmain:light-dark(#FFFFFF,#0A1430);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(30px,4.4vw,44px);font-weight:800}h3{font-size:20px;font-weight:700}
+a{color:var(--main)}.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:12px 0 28px}.mute{color:var(--mute);font-size:14px}.hand{font-family:Kalam,cursive}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:14px;background:var(--main);color:var(--onmain);font-weight:700;text-decoration:none;border:2px solid var(--main);cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--main)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--main);display:grid;place-items:center;color:var(--onmain);font-style:normal;font-size:15px}
+.links{display:flex;gap:18px;margin-left:auto;align-items:center;overflow-x:auto}.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.links .btn{color:var(--onmain);min-height:42px;padding:0 18px}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+</style>
+<header class="nav"><div class="in"><a class="logo" href="#top"><i>STE</i>STE Bac Soutien</a>
+<nav class="links"><a href="#programmes">Programmes</a><a href="#fiches">Fiches de cours</a><a href="#competitions">Compétitions</a><a href="#faq">Questions</a><a class="btn" href="#inscription">S'inscrire</a></nav></div></header>
+
+<style>
+.hero{background:var(--main);color:var(--onmain);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}.hero p{font-size:18px;opacity:.92;max-width:56ch}
+.tag{display:inline-block;background:var(--acc);color:#111827;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero .btn{background:var(--acc);border-color:var(--acc);color:#111827}.hero .btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.fan{position:relative;height:clamp(320px,40vw,470px)}
+.fan img{position:absolute;width:62%;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);border:6px solid #fff;background:#fff}
+.fan .h0{left:2%;top:10%;transform:rotate(-8deg)}.fan .h1{left:20%;top:2%;transform:rotate(3deg)}.fan .h2{left:37%;top:14%;transform:rotate(10deg)}
+.fan .note{position:absolute;right:0;bottom:4%;background:var(--acc);color:#111827;font-family:Kalam,cursive;font-size:22px;padding:10px 18px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.fan{height:300px}}
+</style>
+<section class="band hero" id="top"><div class="in">
+<div><span class="tag">Sciences de l&#x27;Ingénieur · 1ère et 2ème Bac STE</span><h1>Comprendre les Sciences de l&#x27;Ingénieur, pas seulement les apprendre</h1><p>Cours de soutien par un ingénieur en génie électrique : GRAFCET, logique, chaînes fonctionnelles, alimentation, moteurs. En individuel ou en petit groupe, en ligne ou en présentiel à Casablanca.</p>
+<div class="cta"><a class="btn" href="#inscription">Construire mon programme</a><a class="btn ghost" href="#programmes">Voir les programmes</a></div></div>
+<div class="fan" aria-hidden="true"><img src="img/STE-Fiche1-Chaines.webp" alt="" class="h0"><img src="img/STE-Fiche2-GRAFCET.webp" alt="" class="h1"><img src="img/STE-Fiche3-Logique.webp" alt="" class="h2"><span class="note">fiches faites main ✎</span></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps div{border-top:4px solid var(--main);padding-top:16px}.steps div::before{counter-increment:s;content:counter(s);font-family:Kalam,cursive;font-size:44px;color:var(--main);line-height:1}
+.steps p{color:var(--mute);margin:6px 0 0}@media(max-width:700px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="in"><h2>Comment ça marche</h2><p class="lead">Élèves de 1ère et 2ème Bac STE, et leurs parents.</p>
+<div class="steps"><div><h3>Tu remplis le formulaire</h3><p>Ton niveau, ce que tu veux travailler, tes disponibilités. Seul ou en groupe.</p></div>
+<div><h3>Tu reçois une proposition</h3><p>Un programme adapté, le format, la durée et le tarif, par message.</p></div>
+<div><h3>On commence</h3><p>Séances en ligne ou en présentiel, avec un suivi de tes progrès.</p></div></div></div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.pc .fmt{color:var(--main);font-weight:700;font-size:14px;margin:2px 0}.pc p{margin:0}.pc .btn{margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px!important}.tags span{background:var(--soft);font-size:13px;padding:3px 10px;border-radius:999px}
+.price{margin-top:22px;background:var(--soft);border-radius:14px;padding:16px 20px}
+</style>
+<section class="band" id="programmes" style="background:var(--soft)"><div class="in"><h2>Les programmes</h2>
+<p class="lead">Quatre formats pour commencer. Tu peux aussi décrire ton besoin exact : le programme est construit pour toi.</p>
+<div class="pg"><article class="pc"><h3>Soutien individuel</h3><p class="fmt">1 élève · séances à la carte</p><p>Tu choisis les chapitres. On avance à ton rythme, avec des exercices adaptés à tes difficultés.</p>
+<p class="tags"><span>En ligne ou présentiel</span><span>Horaires flexibles</span></p><a class="btn ghost" href="#inscription" data-prog="individuel">Choisir ce programme</a></article><article class="pc"><h3>Groupe de révision</h3><p class="fmt">3 à 5 élèves · chaque semaine</p><p>Tout le programme de Sciences de l&#x27;Ingénieur, chapitre par chapitre, avec des exercices types d&#x27;examen.</p>
+<p class="tags"><span>Petit groupe</span><span>Suivi régulier</span></p><a class="btn ghost" href="#inscription" data-prog="groupe">Choisir ce programme</a></article><article class="pc"><h3>Stage intensif examen national</h3><p class="fmt">Groupe · vacances de printemps</p><p>Sujets d&#x27;examens nationaux corrigés, méthode de rédaction et gestion du temps.</p>
+<p class="tags"><span>2ème Bac</span><span>Avant l&#x27;examen</span></p><a class="btn ghost" href="#inscription" data-prog="intensif">Choisir ce programme</a></article><article class="pc"><h3>Révision ciblée</h3><p class="fmt">Individuel ou groupe · 1 thème</p><p>Un seul thème qui bloque : GRAFCET, logique combinatoire, redressement, moteurs, transformateur…</p>
+<p class="tags"><span>Court</span><span>Efficace</span></p><a class="btn ghost" href="#inscription" data-prog="cible">Choisir ce programme</a></article></div>
+<p class="price"><b>Tarif :</b> à l'heure ou au projet, selon le format et le nombre de séances. Il t'est indiqué en réponse à ta demande, avant tout engagement.</p></div></section>
+
+<style>
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.fi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.fi img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:8px;display:block;background:#fff}.fi span{display:block;font-weight:600;font-size:14px;margin-top:8px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:20;overflow:auto;padding:56px 12px 20px}.lb.on{display:block}
+.lb img{display:block;max-width:min(1100px,100%);margin:0 auto;border-radius:8px;background:#fff}
+.lb button{position:fixed;top:10px;right:12px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#fff;color:#111;font:inherit;font-weight:700;cursor:pointer}
+</style>
+<section class="band" id="fiches"><div class="in"><h2>Fiches de cours</h2><p class="lead">Les fiches résumés publiées sur la page, en grand format. Clique pour agrandir.</p><div class="fg"><button class="fi" data-src="img/STE-Fiche1-Chaines.webp" data-t="Chaînes fonctionnelles"><img src="img/STE-Fiche1-Chaines.webp" alt="Fiche Chaînes fonctionnelles" loading="lazy"><span>Chaînes fonctionnelles</span></button><button class="fi" data-src="img/STE-Fiche2-GRAFCET.webp" data-t="GRAFCET"><img src="img/STE-Fiche2-GRAFCET.webp" alt="Fiche GRAFCET" loading="lazy"><span>GRAFCET</span></button><button class="fi" data-src="img/STE-Fiche3-Logique.webp" data-t="Logique combinatoire"><img src="img/STE-Fiche3-Logique.webp" alt="Fiche Logique combinatoire" loading="lazy"><span>Logique combinatoire</span></button><button class="fi" data-src="img/STE-Fiche4-Redressement.webp" data-t="Redressement"><img src="img/STE-Fiche4-Redressement.webp" alt="Fiche Redressement" loading="lazy"><span>Redressement</span></button><button class="fi" data-src="img/STE-Fiche5-Moteur-CC.webp" data-t="Moteur à courant continu"><img src="img/STE-Fiche5-Moteur-CC.webp" alt="Fiche Moteur à courant continu" loading="lazy"><span>Moteur à courant continu</span></button><button class="fi" data-src="img/STE-Fiche6-Transformateur.webp" data-t="Transformateur monophasé"><img src="img/STE-Fiche6-Transformateur.webp" alt="Fiche Transformateur monophasé" loading="lazy"><span>Transformateur monophasé</span></button></div>
+<p class="mute" style="margin-top:16px">De nouvelles fiches chaque semaine sur <a href="https://www.facebook.com/stebac.soutien">la page Facebook</a>.</p></div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fiche"><button id="lbx">Fermer</button><img id="lbi" alt=""></div>
+
+<style>
+.form{max-width:760px;margin:0 auto}
+.prog{display:flex;gap:6px;margin:18px 0 24px}.prog i{flex:1;height:6px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--main)}
+fieldset{border:0;padding:0;margin:0;display:none}fieldset.on{display:block}legend{font-size:24px;font-weight:800;margin-bottom:14px;padding:0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+label.f{display:block;font-weight:600;font-size:15px;margin:12px 0 0}label.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.tps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tp,.ck{position:relative;cursor:pointer}.tp input,.ck input{position:absolute;opacity:0}
+.tp span{display:block;border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}.tp small{display:block;color:var(--mute)}
+.tp input:checked+span{border-color:var(--main);background:var(--soft)}.tp input:focus-visible+span,.ck input:focus-visible+span{outline:3px solid var(--acc)}
+.cks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ck span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--card);font-size:15px}
+.ck input:checked+span{background:var(--main);color:var(--onmain);border-color:var(--main)}
+.lvl{display:flex;gap:8px;margin-top:8px}.lvl .ck{flex:1}.lvl .ck span{width:100%;text-align:center;border-radius:12px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.err{color:#DC2626;font-weight:600;min-height:24px;margin-top:10px}.hide{display:none!important}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.consent input{width:22px;height:22px;flex:none;margin-top:3px}
+.box{background:var(--soft);border-radius:14px;padding:16px 18px;margin-top:14px}
+.done{background:var(--card);border:2px solid var(--main);border-radius:18px;padding:24px}
+.done pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);padding:14px;border-radius:12px;max-height:340px;overflow:auto}
+.sug{font-family:Kalam,cursive;font-size:22px;color:var(--main)}
+</style>
+<section class="band" id="inscription" style="background:var(--soft)"><div class="in"><div class="form">
+<h2>Construis ton programme</h2><p class="lead">Remplis ce que tu veux : plus tu es précis, plus la proposition sera adaptée. Environ 3 minutes.</p>
+<div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+<form id="f" novalidate><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<fieldset class="on" data-s="0"><legend>1. Tu viens comment ?</legend><div class="tps"><label class="tp"><input type="radio" name="type" value="individuel" checked><span><b>Seul</b><small>Un élève, un programme sur mesure</small></span></label><label class="tp"><input type="radio" name="type" value="groupe" ><span><b>En groupe</b><small>Avec des amis de ta classe (3 à 5)</small></span></label></div>
+<label class="f">Programme qui t'intéresse<select name="program"><option value="">Je ne sais pas, conseillez-moi</option><option value="individuel">Soutien individuel</option><option value="groupe">Groupe de révision</option><option value="intensif">Stage intensif examen national</option><option value="cible">Révision ciblée</option></select></label></fieldset>
+
+<fieldset data-s="1"><legend>2. Ton profil</legend>
+<div class="row"><label class="f">Nom et prénom<input type="text" name="name" autocomplete="name" required></label>
+<label class="f">Ville<input type="text" name="city" autocomplete="address-level2"></label></div>
+<div class="row"><label class="f">Téléphone ou WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+<label class="f">Email <small>(facultatif)</small><input type="email" name="email" autocomplete="email"></label></div>
+<div class="row"><label class="f">Niveau<select name="level"><option>1ère Bac STE</option><option>2ème Bac STE</option></select></label>
+<label class="f">Établissement <small>(facultatif)</small><input type="text" name="school"></label></div>
+
+<div class="grp hide"><div class="row"><label class="f">Nom du groupe ou de l'équipe<input type="text" name="gname"></label>
+<label class="f">Nombre de personnes<input type="number" name="gsize" min="2" max="40" value="3"></label></div>
+<label class="f">Membres <small>(un nom par ligne, avec téléphone si possible)</small><textarea name="members"></textarea></label></div>
+<div class="box"><label class="consent"><input type="checkbox" name="minor"><span>J'ai moins de 18 ans</span></label>
+<div class="par hide"><div class="row"><label class="f">Nom du parent<input type="text" name="pname"></label><label class="f">Téléphone du parent<input type="tel" name="pphone"></label></div>
+<label class="consent"><input type="checkbox" name="pconsent"><span>Mon parent est d'accord pour que je fasse cette demande et que l'on le contacte.</span></label></div></div>
+</fieldset>
+
+<fieldset data-s="2"><legend>3. Ce que tu veux</legend>
+<label class="f">Ce que tu veux travailler <small>(plusieurs choix possibles)</small></label><div class="cks"><label class="ck"><input type="checkbox" name="topics" value="Chaînes d&#x27;énergie et d&#x27;information"><span>Chaînes d&#x27;énergie et d&#x27;information</span></label><label class="ck"><input type="checkbox" name="topics" value="GRAFCET"><span>GRAFCET</span></label><label class="ck"><input type="checkbox" name="topics" value="Logique combinatoire"><span>Logique combinatoire</span></label><label class="ck"><input type="checkbox" name="topics" value="Alimentation et redressement"><span>Alimentation et redressement</span></label><label class="ck"><input type="checkbox" name="topics" value="Transformateur"><span>Transformateur</span></label><label class="ck"><input type="checkbox" name="topics" value="Moteur à courant continu"><span>Moteur à courant continu</span></label><label class="ck"><input type="checkbox" name="topics" value="Hacheur"><span>Hacheur</span></label><label class="ck"><input type="checkbox" name="topics" value="Capteurs et transmetteurs"><span>Capteurs et transmetteurs</span></label><label class="ck"><input type="checkbox" name="topics" value="Méthodologie d&#x27;examen"><span>Méthodologie d&#x27;examen</span></label></div>
+<label class="f">Ton objectif</label><div class="cks"><label class="ck"><input type="checkbox" name="goals" value="Améliorer mes notes"><span>Améliorer mes notes</span></label><label class="ck"><input type="checkbox" name="goals" value="Préparer l&#x27;examen national"><span>Préparer l&#x27;examen national</span></label><label class="ck"><input type="checkbox" name="goals" value="Rattraper un retard"><span>Rattraper un retard</span></label><label class="ck"><input type="checkbox" name="goals" value="Comprendre un chapitre précis"><span>Comprendre un chapitre précis</span></label></div>
+<label class="f">Ton niveau actuel sur ces sujets <small>(1 = je débute, 5 = à l'aise)</small></label>
+<div class="lvl"><label class="ck"><input type="radio" name="self" value="1"><span>1</span></label><label class="ck"><input type="radio" name="self" value="2"><span>2</span></label><label class="ck"><input type="radio" name="self" value="3"><span>3</span></label><label class="ck"><input type="radio" name="self" value="4"><span>4</span></label><label class="ck"><input type="radio" name="self" value="5"><span>5</span></label></div>
+
+<label class="f">Décris ton besoin avec tes mots<textarea name="need" placeholder="Ex. : je bloque sur le GRAFCET et les exercices de redressement, examen en juin."></textarea></label>
+<div class="row"><label class="f">Format<select name="mode"><option>En ligne</option><option>Présentiel à Casablanca</option><option>Les deux me conviennent</option></select></label>
+<label class="f">Quand commencer ?<select name="start"><option>Dès que possible</option><option>Dans les 2 semaines</option><option>Dans le mois</option><option>Je ne sais pas encore</option></select></label></div>
+<label class="f">Tes disponibilités</label><div class="cks"><label class="ck"><input type="checkbox" name="avail" value="Soirs de semaine"><span>Soirs de semaine</span></label><label class="ck"><input type="checkbox" name="avail" value="Mercredi après-midi"><span>Mercredi après-midi</span></label><label class="ck"><input type="checkbox" name="avail" value="Samedi"><span>Samedi</span></label><label class="ck"><input type="checkbox" name="avail" value="Dimanche"><span>Dimanche</span></label><label class="ck"><input type="checkbox" name="avail" value="Vacances"><span>Vacances</span></label></div>
+</fieldset>
+
+<fieldset data-s="3"><legend>4. Vérifie et envoie</legend><div id="sum"></div>
+<label class="consent"><input type="checkbox" name="consent"><span>J'accepte que ces informations soient utilisées uniquement pour répondre à ma demande (voir <a href="#confidentialite">confidentialité</a>).</span></label></fieldset>
+<p class="err" id="err" role="alert"></p>
+<div class="nav2"><button type="button" class="btn ghost" id="back">Retour</button><button type="button" class="btn" id="next">Continuer</button></div>
+</form>
+<div id="out" class="done hide" tabindex="-1"></div>
+</div></div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}.cc p{margin:8px 0 0}
+.soon{display:inline-block;background:var(--acc);color:#111827;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+#cf{margin-top:26px;max-width:760px}
+</style>
+<section class="band" id="competitions"><div class="in"><h2>Compétitions</h2>
+<p class="lead">Des défis pour progresser autrement, seul ou en équipe. Pré-inscris-toi pour être prévenu en premier.</p>
+<div class="cg"><article class="cc"><span class="soon">À venir</span><h3>Défi GRAFCET</h3><p>Un système à automatiser, un GRAFCET à proposer. Seul ou en équipe de 2 à 3.</p><p class="mute">Règles, dates et récompenses annoncées sur la page Facebook.</p></article><article class="cc"><span class="soon">À venir</span><h3>Quiz du mois</h3><p>Des questions rapides sur tout le programme, publiées sur la page Facebook.</p><p class="mute">Règles, dates et récompenses annoncées sur la page Facebook.</p></article></div>
+<form id="cf" novalidate class="box"><h3>Pré-inscription aux compétitions</h3>
+<div class="tps" style="margin-top:12px"><label class="tp"><input type="radio" name="ctype" value="Individuel" checked><span><b>Seul</b></span></label><label class="tp"><input type="radio" name="ctype" value="Équipe"><span><b>En équipe</b></span></label></div>
+<div class="row"><label class="f">Nom et prénom<input type="text" name="cname" required></label><label class="f">Téléphone ou WhatsApp<input type="tel" name="cphone" required></label></div>
+<div class="row"><label class="f">Compétition<select name="ccomp"><option>Défi GRAFCET</option><option>Quiz du mois</option><option>Toutes</option></select></label><label class="f">Niveau<select name="clevel"><option>1ère Bac STE</option><option>2ème Bac STE</option></select></label></div>
+<label class="f cteam hide">Membres de l'équipe <small>(un par ligne)</small><textarea name="cmembers"></textarea></label>
+<label class="f">Ton idée ou ta motivation <small>(facultatif)</small><textarea name="cidea"></textarea></label>
+<label class="consent"><input type="checkbox" name="cminor"><span>J&#39;ai moins de 18 ans et mon parent est d&#39;accord pour cette pré-inscription.</span></label>
+<label class="consent"><input type="checkbox" name="cconsent"><span>J'accepte que ces informations servent uniquement à me prévenir des compétitions.</span></label>
+<p class="err" id="cerr" role="alert"></p><button class="btn" type="submit">Préparer ma pré-inscription</button></form>
+<div id="cout" class="done hide" style="margin-top:18px;max-width:760px" tabindex="-1"></div></div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}@media(max-width:760px){.ab{grid-template-columns:1fr}}
+.me{display:flex;gap:14px;align-items:center;margin-top:18px}.me b{display:block;font-size:19px}.me span:not(.av){color:var(--mute);font-size:15px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--main);color:var(--onmain);display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer;min-height:28px}details p{color:var(--mute);margin:8px 0 0}
+</style>
+<section class="band" id="faq" style="background:var(--soft)"><div class="in ab">
+<div><h2>Qui t'accompagne</h2>
+<div class="me"><span class="av" aria-hidden="true">SM</span><div><b>Saad Mahfoudi</b><span>Ingénieur génie électrique et systèmes embarqués</span></div></div>
+<p class="hand" style="font-size:24px;color:var(--main);margin:16px 0 6px">Un ingénieur, pas un simple répétiteur.</p><p>Ingénieur en génie électrique (FST Mohammedia), spécialisé en systèmes embarqués et haute tension pour le véhicule électrique : BMS, commande moteur, MATLAB/Simulink, bus CAN, C embarqué.</p>
+<p class="cta" style="margin-top:14px"><a class="btn" href="https://www.linkedin.com/in/saad-mahfoudi/">Mon profil LinkedIn</a><a class="btn ghost" href="https://saadmahf.github.io/bio_profil_saad_mahf/">Mon bio-profil</a></p>
+<p>Les fiches, schémas et exercices sont faits pour le programme marocain de Sciences de l&#39;Ingénieur.</p></div>
+<div><h2>Questions fréquentes</h2><details><summary>Les cours sont en ligne ou en présentiel ?</summary><p>Les deux sont possibles. Tu indiques ta préférence dans le formulaire.</p></details><details><summary>Combien coûtent les cours ?</summary><p>Le tarif dépend du format (individuel ou groupe) et du nombre de séances. Il t&#x27;est indiqué en réponse à ta demande, avant tout engagement.</p></details><details><summary>Mes parents doivent-ils être d&#x27;accord ?</summary><p>Oui, si tu as moins de 18 ans : le formulaire demande le contact d&#x27;un parent et son accord.</p></details><details><summary>Combien d&#x27;élèves dans un groupe ?</summary><p>De 3 à 5 élèves, pour que chacun puisse poser ses questions.</p></details></div></div></section>
+
+<style>
+.ft{background:var(--ink);color:var(--bg)}.ft a{color:var(--bg)}.ft .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}.ft p{opacity:.85;font-size:15px}
+</style>
+<footer class="band ft"><div class="in">
+<div><h3>STE Bac Soutien</h3><p>Élèves de 1ère et 2ème Bac STE, et leurs parents.</p><p><a href="https://www.facebook.com/stebac.soutien">Page Facebook</a> · <a href="https://m.me/stebac.soutien">Messenger</a></p><p>Saad Mahfoudi · <a href="https://www.linkedin.com/in/saad-mahfoudi/">LinkedIn</a> · <a href="https://saadmahf.github.io/bio_profil_saad_mahf/">Bio-profil</a></p></div>
+<div id="confidentialite"><h3>Confidentialité</h3><p>Les informations du formulaire sont enregistrées dans un fichier privé, accessible uniquement au formateur. Elles servent seulement à te répondre et à organiser les cours, ne sont jamais vendues ni partagées, et sont supprimées sur simple demande par message. Le site compte aussi les visites de façon anonyme (page, source, type d'appareil), sans cookie publicitaire. Traitement conforme à la loi marocaine 09-08.</p></div>
+<div><h3>Contact</h3><p>Le plus rapide : un message privé sur <a href="https://m.me/stebac.soutien">Messenger</a>.</p><p id="ctc"></p></div>
+</div></footer>
+
+<script>
+{
+const C={"endpoint": "CONFIG", "brand": "STE Bac Soutien", "key": "ste", "msgr": "https://m.me/stebac.soutien", "whatsapp": "", "email": "", "programs": {"individuel": "Soutien individuel", "groupe": "Groupe de révision", "intensif": "Stage intensif examen national", "cible": "Révision ciblée"}, "minors": true};if(C.endpoint==='CONFIG')C.endpoint=window.FORMATIONS_ENDPOINT||'';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=$('#f'),sets=$$('#f fieldset'),bars=$$('.prog i');let step=0,started=false;
+let vid='';try{vid=localStorage.getItem('vid')||(Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem('vid',vid)}catch(_){}
+const qs=new URLSearchParams(location.search);
+const source=qs.get('utm_source')||(document.referrer?(()=>{try{return new URL(document.referrer).hostname.replace(/^www\./,'')}catch(_){return 'autre'}})():'direct');
+function track(event,extra){if(!C.endpoint)return;const d=Object.assign({kind:'visit',site:C.key,event,page:location.pathname+location.hash,source,campaign:qs.get('utm_campaign')||'',ref:document.referrer||'',device:innerWidth<700?'mobile':'ordinateur',vid},extra||{});
+ try{navigator.sendBeacon(C.endpoint,JSON.stringify(d))}catch(_){}}
+track('visite');
+async function post(d){if(!C.endpoint)return false;try{const r=await fetch(C.endpoint,{method:'POST',body:JSON.stringify(Object.assign({site:C.key,vid,source},d))});const j=await r.json();return !!j.ok}catch(_){return false}}
+function fields(){const t=f.querySelector('[name=type]:checked');const g=t.value!=='individuel';const mn=C.minors&&checked(f,'minor');
+ return {kind:'inscription',type:t.closest('label').querySelector('b').textContent,programme:val('program')?C.programs[val('program')]:'À conseiller',suggestion:suggest(),
+ nom:val('name'),telephone:val('phone'),email:val('email'),ville:val('city'),niveau:val('level'),etablissement:val('school'),filiere:val('field'),
+ groupe:g?val('gname'):'',nb_personnes:g?val('gsize'):'',membres:g?val('members'):'',mineur:mn?'Oui':'Non',parent:mn?val('pname'):'',tel_parent:mn?val('pphone'):'',accord_parent:mn&&checked(f,'pconsent')?'Oui':'',
+ sujets:multi(f,'topics').join(', '),objectif:multi(f,'goals').join(', '),niveau_actuel:(f.querySelector('[name=self]:checked')||{}).value||'',sujet_pfe:val('subject'),besoin:val('need'),
+ format:val('mode'),debut:val('start'),disponibilites:multi(f,'avail').join(', '),website:val('website')}}
+function okBlock(target,text,title){target.innerHTML=`<h3>Demande bien reçue ✓</h3><p>Merci ! Tu vas recevoir une réponse par téléphone ou WhatsApp avec une proposition de programme.</p>
+ <p class="mute">Tu peux aussi envoyer un message à la page pour aller plus vite :</p><div class="cta" style="margin:10px 0"><a class="btn ghost" href="${esc(C.msgr)}">Ouvrir Messenger</a></div><pre>${esc(text)}</pre>`;
+ target.classList.remove('hide');target.focus();}
+const val=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+const multi=(form,n)=>[...form.querySelectorAll(`[name="${n}"]:checked`)].map(i=>i.value);
+const checked=(form,n)=>{const i=form.querySelector(`[name="${n}"]`);return !!(i&&i.checked)};
+if(C.whatsapp||C.email)$('#ctc').textContent=[C.whatsapp&&('WhatsApp : '+C.whatsapp),C.email&&('Email : '+C.email)].filter(Boolean).join(' · ');
+function show(i){step=i;sets.forEach((s,k)=>s.classList.toggle('on',k===i));bars.forEach((b,k)=>b.classList.toggle('on',k<=i));
+ $('#back').style.visibility=i?'visible':'hidden';$('#next').textContent=i===3?'Préparer ma demande':'Continuer';$('#err').textContent='';
+ if(i===3)$('#sum').innerHTML=summaryHTML();}
+function grpToggle(){const t=f.querySelector('[name=type]:checked').value;$('.grp').classList.toggle('hide',t==='individuel');}
+f.addEventListener('change',e=>{if(e.target.name==='type')grpToggle();if(e.target.name==='minor')$('.par').classList.toggle('hide',!e.target.checked);try{localStorage.setItem('draft-'+C.key,JSON.stringify(dump()))}catch(_){}});
+function check(){
+ if(step===1){if(!val('name'))return'Indique ton nom.';if(!val('phone'))return'Indique un numéro de téléphone ou WhatsApp pour te répondre.';
+  if(C.minors&&checked(f,'minor')&&(!val('pname')||!val('pphone')||!checked(f,'pconsent')))return"Si tu as moins de 18 ans, indique le contact d'un parent et son accord.";}
+ if(step===2&&!multi(f,'topics').length&&!val('need'))return'Choisis au moins un sujet ou décris ton besoin.';
+ if(step===3&&!checked(f,'consent'))return'Coche la case de consentement pour continuer.';return'';}
+function suggest(){const t=f.querySelector('[name=type]:checked').value,p=val('program'),g=multi(f,'goals'),n=multi(f,'topics').length;
+ if(p)return C.programs[p];
+ if(C.key==='ste'){if(g.includes("Préparer l'examen national"))return t==='individuel'?'Soutien individuel, orienté examen national':'Stage intensif examen national';
+  if(n&&n<=2)return'Révision ciblée';return t==='individuel'?'Soutien individuel':'Groupe de révision';}
+ if(t==='ecole')return'Ateliers techniques en groupe';if(g.includes('Préparer la soutenance')&&g.length===1)return'Pack soutenance';
+ if(g.includes('Trouver un sujet')||g.length>=3)return'Accompagnement complet';return"Coaching à l'heure";}
+function dump(){const o={};for(const el of f.elements){if(!el.name)continue;if(el.type==='checkbox'){(o[el.name]=o[el.name]||[]);if(el.checked)o[el.name].push(el.value)}else if(el.type==='radio'){if(el.checked)o[el.name]=el.value}else o[el.name]=el.value}return o}
+function lines(){const t=f.querySelector('[name=type]:checked');const L=[`Demande ${C.brand}`,`Type : ${t.closest('label').querySelector('b').textContent}`,`Programme souhaité : ${val('program')?C.programs[val('program')]:'À conseiller'}`,
+ `Nom : ${val('name')}`,`Téléphone : ${val('phone')}`];
+ const add=(k,v)=>{if(v)L.push(`${k} : ${v}`)};add('Email',val('email'));add('Ville',val('city'));add('Niveau',val('level'));add('Établissement',val('school'));add('Filière',val('field'));
+ if(t.value!=='individuel'){add('Groupe',val('gname'));add('Nombre de personnes',val('gsize'));add('Membres',val('members').replace(/\n+/g,', '))}
+ if(C.minors&&checked(f,'minor')){L.push('Élève mineur : oui, accord du parent donné');add('Parent',val('pname'));add('Téléphone du parent',val('pphone'))}
+ add('Sujets',multi(f,'topics').join(', '));add('Objectif',multi(f,'goals').join(', '));add('Niveau actuel (1 à 5)',(f.querySelector('[name=self]:checked')||{}).value);
+ add('Sujet du PFE',val('subject'));add('Besoin',val('need'));add('Format',val('mode'));add('Début',val('start'));add('Disponibilités',multi(f,'avail').join(', '));
+ L.push(`Suggestion automatique : ${suggest()}`);return L}
+function summaryHTML(){return `<div class="box"><p class="sug">Suggestion : ${esc(suggest())}</p><p class="mute">Suggestion automatique d'après tes réponses. Elle sera confirmée ou ajustée en réponse à ta demande.</p></div><div class="box"><pre style="white-space:pre-wrap;margin:0;font:14px/1.5 ui-monospace,monospace">${esc(lines().join('\n'))}</pre></div>`}
+function sendBlock(text,target,title){const enc=encodeURIComponent(text);
+ const wa=C.whatsapp?`<a class="btn ghost" href="https://wa.me/${esc(C.whatsapp.replace(/\D/g,''))}?text=${enc}">Envoyer sur WhatsApp</a>`:'';
+ const em=C.email?`<a class="btn ghost" href="mailto:${esc(C.email)}?subject=${encodeURIComponent(title)}&body=${enc}">Envoyer par email</a>`:'';
+ target.innerHTML=`<h3>Dernière étape : envoie ta demande</h3><p>1. Copie ta demande. 2. Ouvre Messenger et colle-la dans la conversation avec la page. Tu reçois une réponse par message.</p>
+ <div class="cta" style="margin:14px 0"><button class="btn" type="button" data-copy>Copier ma demande</button><a class="btn ghost" href="${esc(C.msgr)}">Ouvrir Messenger</a>${wa}${em}</div>
+ <p class="mute" data-msg role="status"></p><pre>${esc(text)}</pre><p class="mute">Ta demande n'est pas envoyée tant que tu ne l'as pas collée et envoyée dans Messenger.</p>`;
+ target.classList.remove('hide');target.focus();
+ target.querySelector('[data-copy]').addEventListener('click',async()=>{const m=target.querySelector('[data-msg]');try{await navigator.clipboard.writeText(text);m.textContent='Demande copiée. Ouvre Messenger et colle-la.'}catch(_){m.textContent='Copie impossible ici : sélectionne le texte ci-dessous et copie-le.'}});}
+$('#next').addEventListener('click',async()=>{const m=check();if(m){$('#err').textContent=m;return}
+ if(!started){started=true;track('formulaire_commence')}
+ if(step<3){show(step+1);$('#inscription').scrollIntoView({block:'start'});return}
+ const nb=$('#next');nb.disabled=true;nb.textContent='Envoi…';const ok=await post(fields());nb.disabled=false;
+ f.classList.add('hide');$('.prog').classList.add('hide');if(ok)okBlock($('#out'),lines().join('\n'));else sendBlock(lines().join('\n'),$('#out'),'Demande '+C.brand);try{localStorage.removeItem('draft-'+C.key)}catch(_){}});
+$('#back').addEventListener('click',()=>show(Math.max(0,step-1)));
+$$('[data-prog]').forEach(a=>a.addEventListener('click',()=>{f.elements.program.value=a.dataset.prog;show(0)}));
+try{const d=JSON.parse(localStorage.getItem('draft-'+C.key)||'null');if(d)for(const el of f.elements){if(!el.name||!(el.name in d))continue;const v=d[el.name];
+ if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);else if(el.type==='radio')el.checked=v===el.value;else el.value=v}}catch(_){}
+grpToggle();if(C.minors&&checked(f,'minor'))$('.par').classList.remove('hide');show(0);
+const cf=$('#cf');cf.addEventListener('change',e=>{if(e.target.name==='ctype')$('.cteam').classList.toggle('hide',e.target.value!=='Équipe')});
+cf.addEventListener('submit',async e=>{e.preventDefault();const g=n=>(cf.elements[n].value||'').trim();const er=$('#cerr');
+ if(!g('cname')||!g('cphone')){er.textContent='Indique ton nom et ton téléphone.';return}if(!cf.elements.cconsent.checked){er.textContent='Coche la case de consentement.';return}er.textContent='';
+ const t=cf.querySelector('[name=ctype]:checked').value;const L=[`Pré-inscription compétition ${C.brand}`,`Compétition : ${g('ccomp')}`,`Participation : ${t}`,`Nom : ${g('cname')}`,`Téléphone : ${g('cphone')}`,`Niveau : ${g('clevel')}`];
+ if(t==='Équipe'&&g('cmembers'))L.push('Membres : '+g('cmembers').replace(/\n+/g,', '));if(g('cidea'))L.push('Idée / motivation : '+g('cidea'));
+ const mn=!!(cf.elements.cminor&&cf.elements.cminor.checked);if(mn)L.push('Élève mineur : oui, accord du parent donné');
+ const sb=cf.querySelector('[type=submit]');sb.disabled=true;const ok=await post({kind:'competition',competition:g('ccomp'),participation:t,nom:g('cname'),telephone:g('cphone'),niveau:g('clevel'),membres:t==='Équipe'?g('cmembers'):'',idee:g('cidea'),mineur:mn?'Oui (accord parent)':'Non'});sb.disabled=false;
+ if(ok){cf.classList.add('hide');okBlock($('#cout'),L.join('\n'))}else sendBlock(L.join('\n'),$('#cout'),'Compétition '+C.brand)});
+const lb=$('#lb');$$('.fi').forEach(b=>b.addEventListener('click',()=>{$('#lbi').src=b.dataset.src;$('#lbi').alt='Fiche '+b.dataset.t;lb.classList.add('on');$('#lbx').focus()}));
+const close=()=>lb.classList.remove('on');$('#lbx').addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+}
+</script></body></html>
